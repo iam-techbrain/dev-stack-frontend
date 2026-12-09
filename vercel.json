@@ -1,8 +1,0 @@
-{
-  "rewrites": [
-    {
-      "source": "/((?!assets/|favicon\\.svg|llms\\.txt|llms-full\\.txt|robots\\.txt|sitemap\\.xml).*)",
-      "destination": "/index.html"
-    }
-  ]
-}
