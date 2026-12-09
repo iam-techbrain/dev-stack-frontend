@@ -86,7 +86,7 @@ npm run preview
 
 ```text
 dev-stack-frontend/
-├── public/                     # Static assets, favicon, SEO & LLM files (llms.txt, sitemap.xml, _redirects)
+├── public/                     # Static assets, favicon, SEO & LLM files (llms.txt, sitemap.xml)
 ├── src/
 │   ├── components/
 │   │   ├── shared/             # Shared layout & theme components (Footer, ThemeProvider, ThemeToggle)
@@ -115,11 +115,11 @@ dev-stack-frontend/
 
 ## Deployment
 
-This project is configured for **Cloudflare Pages** static SPA hosting:
+This project is configured for **Cloudflare** (Workers Static Assets / Pages) SPA hosting:
 
 - **Build command:** `npm run build`
 - **Build output directory:** `dist`
-- **SPA Routing:** [public/_redirects](public/_redirects) (`/* /index.html 200`) handles client-side route fallback while serving static assets (`favicon.svg`, `llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml`).
+- **Deploy command (Workers):** `npx wrangler deploy` (uses `single-page-application` not-found handling for client-side routes like `/react`, `/next`, `/express`, etc.)
 
 ---
 
