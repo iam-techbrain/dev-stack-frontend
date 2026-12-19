@@ -93,11 +93,11 @@ export function StackPageView({ section }: StackPageViewProps) {
 
           <div className="flex flex-wrap items-center gap-1 rounded-lg border border-border/60 bg-muted/40 p-1">
             <Button
-              variant={activeView === "overview" ? "secondary" : "ghost"}
+              variant={activeView === "overview" ? "default" : "ghost"}
               size="sm"
               className={cn(
-                "h-7.5 rounded-md px-3 text-xs",
-                activeView === "overview" && "bg-background shadow-2xs"
+                "h-7.5 rounded-md px-3 text-xs transition-all active:scale-[0.97]",
+                activeView === "overview" && "shadow-sm shadow-primary/25"
               )}
               onClick={() => setActiveView("overview")}
             >
@@ -106,11 +106,11 @@ export function StackPageView({ section }: StackPageViewProps) {
             </Button>
 
             <Button
-              variant={activeView === "folder" ? "secondary" : "ghost"}
+              variant={activeView === "folder" ? "default" : "ghost"}
               size="sm"
               className={cn(
-                "h-7.5 rounded-md px-3 text-xs",
-                activeView === "folder" && "bg-background shadow-2xs"
+                "h-7.5 rounded-md px-3 text-xs transition-all active:scale-[0.97]",
+                activeView === "folder" && "shadow-sm shadow-primary/25"
               )}
               onClick={() => setActiveView("folder")}
             >
@@ -120,11 +120,11 @@ export function StackPageView({ section }: StackPageViewProps) {
 
             {section.landingStructure && (
               <Button
-                variant={activeView === "landing" ? "secondary" : "ghost"}
+                variant={activeView === "landing" ? "default" : "ghost"}
                 size="sm"
                 className={cn(
-                  "h-7.5 rounded-md px-3 text-xs",
-                  activeView === "landing" && "bg-background shadow-2xs"
+                  "h-7.5 rounded-md px-3 text-xs transition-all active:scale-[0.97]",
+                  activeView === "landing" && "shadow-sm shadow-primary/25"
                 )}
                 onClick={() => setActiveView("landing")}
               >
@@ -134,11 +134,11 @@ export function StackPageView({ section }: StackPageViewProps) {
             )}
 
             <Button
-              variant={activeView === "prompt" ? "secondary" : "ghost"}
+              variant={activeView === "prompt" ? "default" : "ghost"}
               size="sm"
               className={cn(
-                "h-7.5 rounded-md px-3 text-xs",
-                activeView === "prompt" && "bg-background shadow-2xs"
+                "h-7.5 rounded-md px-3 text-xs transition-all active:scale-[0.97]",
+                activeView === "prompt" && "shadow-sm shadow-primary/25"
               )}
               onClick={() => setActiveView("prompt")}
             >
@@ -147,11 +147,11 @@ export function StackPageView({ section }: StackPageViewProps) {
             </Button>
 
             <Button
-              variant={activeView === "knowledge" ? "secondary" : "ghost"}
+              variant={activeView === "knowledge" ? "default" : "ghost"}
               size="sm"
               className={cn(
-                "h-7.5 rounded-md px-3 text-xs",
-                activeView === "knowledge" && "bg-background shadow-2xs"
+                "h-7.5 rounded-md px-3 text-xs transition-all active:scale-[0.97]",
+                activeView === "knowledge" && "shadow-sm shadow-primary/25"
               )}
               onClick={() => setActiveView("knowledge")}
             >
