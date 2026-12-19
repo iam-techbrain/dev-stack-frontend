@@ -67,39 +67,38 @@ export function StackPageView({ section }: StackPageViewProps) {
 
   return (
     <div className="space-y-6 pb-10">
-      {/* Hero Header Card + Tab Switcher Buttons */}
-      <Card
-        className={cn(
-          "overflow-hidden border bg-gradient-to-br shadow-xs",
-          section.accentGradient
-        )}
-      >
-        <CardContent className="p-6 sm:p-7 space-y-4">
+      {/* Hero Header Card + Segmented Tab Switcher */}
+      <Card className="overflow-hidden rounded-xl border-border/70 bg-card shadow-none">
+        <CardContent className="space-y-4 p-5 sm:p-6">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="outline" className={section.badgeClass}>
+            <Badge variant="outline" className="rounded-full border-border/80 text-[11px]">
               {section.badge}
             </Badge>
-            <Badge variant="secondary" className="text-[11px]">
+            <Badge variant="secondary" className="rounded-full text-[11px]">
               {section.kind}
             </Badge>
-            <Badge variant="secondary" className="font-mono text-[11px]">
+            <Badge variant="secondary" className="rounded-full font-mono text-[11px]">
               {section.path}
             </Badge>
           </div>
 
-          <div className="space-y-2">
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+          <div className="space-y-1.5">
+            <h1 className="text-xl font-bold tracking-tight sm:text-2xl">
               {section.title}
             </h1>
-            <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+            <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
               {section.whatIsIt}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 pt-1">
+          <div className="flex flex-wrap items-center gap-1 rounded-lg border border-border/60 bg-muted/40 p-1">
             <Button
-              variant={activeView === "overview" ? "default" : "outline"}
+              variant={activeView === "overview" ? "secondary" : "ghost"}
               size="sm"
+              className={cn(
+                "h-7.5 rounded-md px-3 text-xs",
+                activeView === "overview" && "bg-background shadow-2xs"
+              )}
               onClick={() => setActiveView("overview")}
             >
               <Home className="size-3.5" />
@@ -107,8 +106,12 @@ export function StackPageView({ section }: StackPageViewProps) {
             </Button>
 
             <Button
-              variant={activeView === "folder" ? "default" : "outline"}
+              variant={activeView === "folder" ? "secondary" : "ghost"}
               size="sm"
+              className={cn(
+                "h-7.5 rounded-md px-3 text-xs",
+                activeView === "folder" && "bg-background shadow-2xs"
+              )}
               onClick={() => setActiveView("folder")}
             >
               <FolderTree className="size-3.5" />
@@ -117,8 +120,12 @@ export function StackPageView({ section }: StackPageViewProps) {
 
             {section.landingStructure && (
               <Button
-                variant={activeView === "landing" ? "default" : "outline"}
+                variant={activeView === "landing" ? "secondary" : "ghost"}
                 size="sm"
+                className={cn(
+                  "h-7.5 rounded-md px-3 text-xs",
+                  activeView === "landing" && "bg-background shadow-2xs"
+                )}
                 onClick={() => setActiveView("landing")}
               >
                 <LayoutTemplate className="size-3.5" />
@@ -127,8 +134,12 @@ export function StackPageView({ section }: StackPageViewProps) {
             )}
 
             <Button
-              variant={activeView === "prompt" ? "default" : "outline"}
+              variant={activeView === "prompt" ? "secondary" : "ghost"}
               size="sm"
+              className={cn(
+                "h-7.5 rounded-md px-3 text-xs",
+                activeView === "prompt" && "bg-background shadow-2xs"
+              )}
               onClick={() => setActiveView("prompt")}
             >
               <Sparkles className="size-3.5" />
@@ -136,8 +147,12 @@ export function StackPageView({ section }: StackPageViewProps) {
             </Button>
 
             <Button
-              variant={activeView === "knowledge" ? "default" : "outline"}
+              variant={activeView === "knowledge" ? "secondary" : "ghost"}
               size="sm"
+              className={cn(
+                "h-7.5 rounded-md px-3 text-xs",
+                activeView === "knowledge" && "bg-background shadow-2xs"
+              )}
               onClick={() => setActiveView("knowledge")}
             >
               <BookOpen className="size-3.5" />

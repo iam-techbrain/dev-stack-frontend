@@ -35,6 +35,8 @@ const FILE_EXT_COLORS: Record<FileExt, string> = {
   java: "text-green-600 dark:text-green-400",
   dart: "text-blue-600 dark:text-blue-400",
   yaml: "text-purple-600 dark:text-purple-400",
+  sh: "text-emerald-600 dark:text-emerald-400",
+  conf: "text-orange-600 dark:text-orange-400",
 };
 
 export function TreeCard({

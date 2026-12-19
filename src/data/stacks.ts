@@ -1307,6 +1307,309 @@ lib/
 Use Material 3, default clean light theme with dark mode toggle, null-safe Dart, and strict separation between presentation UI and data layer.`,
     },
   },
+
+  "vps-cicd": {
+    id: "vps-cicd",
+    path: "/backend-deploy",
+    label: "Backend Deploy",
+    kind: "Backend CI/CD",
+    title: "VPS Backend Auto-Deploy & CI/CD (Zero-Downtime + Failure Recovery)",
+    badge: "DevOps",
+    badgeClass:
+      "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400",
+    accentGradient:
+      "from-amber-500/10 via-orange-500/5 to-transparent dark:from-amber-500/15",
+    accentDot: "bg-amber-500",
+    whatIsIt:
+      "Complete production blueprint for automatically testing, building, and deploying your Backend API to a Linux VPS via GitHub Actions — including PM2/Docker, Nginx SSL, security hardening, and automatic rollback when a deploy or backend fails.",
+    howItWorks: [
+      {
+        title: "1. CI Gate (GitHub Actions)",
+        description:
+          "Every push to main runs lint, typecheck, tests, and build on GitHub first. Broken code never reaches your VPS.",
+      },
+      {
+        title: "2. Atomic Release & Symlink Switch",
+        description:
+          "SSH deploys into /var/www/backend/releases/<sha>, links shared .env, and flips the current symlink with zero-downtime pm2 reload.",
+      },
+      {
+        title: "3. Health Check & Auto-Rollback",
+        description:
+          "If /health fails after deploy, deploy.sh automatically rolls back to the previous release, reloads PM2, and fires a failure alert.",
+      },
+    ],
+    strengths: [
+      "Zero-downtime backend deployments with PM2 cluster reload (no 502 Bad Gateway)",
+      "Automatic rollback to the last healthy release if /health check fails",
+      "Full crash protection: PM2 auto-restart, max_memory_restart, and log rotation",
+      "Hardened VPS setup with Nginx reverse proxy, Certbot auto-SSL, UFW, and Fail2ban",
+    ],
+    rawTree: `/srv/ (Hostinger Ubuntu VPS)
+├── datacenter/
+│   ├── postgres/                 # Persistent PostgreSQL (uat_db & prod_db)
+│   ├── redis/                    # Redis Cache + Rate Limiter + BullMQ
+│   └── redpanda/                 # Event Streaming (Multi-API Fan-Out)
+├── uat/
+│   ├── proxy/
+│   │   └── Caddyfile             # Routes UAT domains + Auto SSL
+│   └── container/                # All UAT backend containers
+│       ├── auth-service/
+│       ├── orders-service/
+│       ├── docker-compose.yml
+│       └── deploy.sh
+└── production/
+    ├── proxy/
+    │   └── Caddyfile             # Routes Prod domains + Auto SSL
+    └── container/                # All Production backend containers
+        ├── auth-service/
+        ├── orders-service/
+        ├── docker-compose.yml
+        └── deploy.sh`,
+    tree: {
+      name: "/srv/ (Hostinger Ubuntu VPS)",
+      type: "folder",
+      children: [
+        {
+          name: "datacenter/",
+          type: "folder",
+          comment: "Persistent Databases & Brokers",
+          children: [
+            {
+              name: "postgres/",
+              type: "folder",
+              comment: "PostgreSQL (separate uat_db & prod_db)",
+            },
+            {
+              name: "redis/",
+              type: "folder",
+              comment: "Redis Cache + Rate Limiter + BullMQ",
+            },
+            {
+              name: "redpanda/",
+              type: "folder",
+              comment: "Kafka-compatible Multi-API streaming",
+            },
+          ],
+        },
+        {
+          name: "uat/",
+          type: "folder",
+          children: [
+            {
+              name: "proxy/",
+              type: "folder",
+              children: [
+                {
+                  name: "Caddyfile",
+                  type: "file",
+                  ext: "conf",
+                  comment: "Routes UAT domains + Auto SSL",
+                },
+              ],
+            },
+            {
+              name: "container/",
+              type: "folder",
+              comment: "All UAT backend containers",
+              children: [
+                { name: "auth-service/", type: "folder" },
+                { name: "orders-service/", type: "folder" },
+                {
+                  name: "docker-compose.yml",
+                  type: "file",
+                  ext: "yaml",
+                  comment: "UAT containers + mem_limit",
+                },
+                {
+                  name: "deploy.sh",
+                  type: "file",
+                  ext: "sh",
+                  comment: "Blue-Green deploy + cleanup",
+                },
+              ],
+            },
+          ],
+        },
+        {
+          name: "production/",
+          type: "folder",
+          children: [
+            {
+              name: "proxy/",
+              type: "folder",
+              children: [
+                {
+                  name: "Caddyfile",
+                  type: "file",
+                  ext: "conf",
+                  comment: "Routes Prod domains + Auto SSL",
+                },
+              ],
+            },
+            {
+              name: "container/",
+              type: "folder",
+              comment: "All Production backend containers",
+              children: [
+                { name: "auth-service/", type: "folder" },
+                { name: "orders-service/", type: "folder" },
+                {
+                  name: "docker-compose.yml",
+                  type: "file",
+                  ext: "yaml",
+                  comment: "Production Blue-Green containers",
+                },
+                {
+                  name: "deploy.sh",
+                  type: "file",
+                  ext: "sh",
+                  comment: "Healthcheck + Traffic shift + Cleanup",
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    cursorPrompt: {
+      title: "Cursor Prompt — VPS Backend Auto-Deploy & CI/CD Setup",
+      subtitle:
+        "Paste this into Cursor inside your backend repo to generate GitHub Actions CI/CD, PM2 config, Nginx proxy, /health route, and auto-rollback deploy script.",
+      prompt: `Set up a production-ready, zero-downtime VPS Auto-Deploy CI/CD pipeline for my Backend API:
+
+1. Create \`.github/workflows/deploy.yml\`:
+   - Trigger on push to \`main\`.
+   - Job 1 (test-and-build): checkout, install deps, run lint, tests, and build.
+   - Job 2 (deploy): depends on Job 1, SSH into VPS using \`appleboy/ssh-action@v1.2.0\` with secrets (\`VPS_HOST\`, \`VPS_USER\`, \`VPS_SSH_KEY\`) and run \`/var/www/backend/scripts/deploy.sh \${{ github.sha }}\`.
+
+2. Create \`scripts/deploy.sh\` with \`set -euo pipefail\`:
+   - Clone into \`/var/www/backend/releases/$SHA\`, symlink \`shared/.env\`, run \`npm ci --omit=dev\` and build.
+   - Update \`/var/www/backend/current\` symlink and run \`pm2 reload ecosystem.config.cjs --update-env\`.
+   - Poll \`http://127.0.0.1:4000/health\` 5 times (3s interval).
+   - Add a \`trap rollback ERR\` that reverts \`current\` to the previous release and reloads PM2 if any step or healthcheck fails.
+   - Prune old releases keeping the last 5.
+
+3. Create \`ecosystem.config.cjs\` for PM2 cluster mode with \`autorestart: true\`, \`max_memory_restart: "512M"\`, \`exp_backoff_restart_delay: 100\`, \`wait_ready: true\`, and \`kill_timeout: 5000\`.
+
+4. Add a \`GET /health\` endpoint that pings the database and returns 200 OK (or 503 if DB is down), plus graceful \`SIGTERM\` shutdown.`,
+    },
+  },
+
+  "frontend-deploy": {
+    id: "frontend-deploy",
+    path: "/frontend-deploy",
+    label: "Frontend Deploy",
+    kind: "Frontend CI/CD",
+    title: "Frontend Auto-Deploy & CI/CD (Cloudflare Pages + VPS)",
+    badge: "DevOps",
+    badgeClass:
+      "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-400",
+    accentGradient:
+      "from-sky-500/10 via-cyan-500/5 to-transparent dark:from-sky-500/15",
+    accentDot: "bg-sky-500",
+    whatIsIt:
+      "Complete CI/CD blueprint for building React/Vite or Next.js frontends in GitHub Actions and deploying zero-downtime to Cloudflare Pages (Global Edge CDN + Free SSL) or Nginx VPS — with SPA routing, cache headers, and instant rollback.",
+    howItWorks: [
+      {
+        title: "1. Build in GitHub Actions",
+        description:
+          "Runs tsc -b & vite build in the cloud so your VPS RAM is never overloaded.",
+      },
+      {
+        title: "2. Atomic dist/ Sync",
+        description:
+          "Uploads dist/ to /var/www/frontend/releases/<sha> and flips the current symlink.",
+      },
+      {
+        title: "3. Nginx SPA + Cache Split",
+        description:
+          "Serves /assets/* with 1-year immutable cache and index.html with no-cache.",
+      },
+    ],
+    strengths: [
+      "Zero VPS RAM spikes — all Vite/Next builds happen inside GitHub Actions",
+      "Zero 404 errors on refresh using Nginx try_files $uri /index.html",
+      "Zero ChunkLoadError blank screens via proper Cache-Control headers",
+      "Instant 1-command symlink rollback to any of the last 5 releases",
+    ],
+    rawTree: `Frontend Repo + VPS/
+├── .github/workflows/
+│   └── deploy-frontend.yml     # Build dist/ + rsync to VPS
+├── dist/                       # Compiled static bundle (index.html + assets/)
+└── /var/www/frontend/ (On VPS)
+    ├── current -> releases/a1b # Active symlink served by Nginx
+    └── releases/
+        ├── a1b2c3d/            # Latest dist/
+        └── 9f8e7d6/            # Previous dist/ (instant rollback)`,
+    tree: {
+      name: "Frontend Repo + VPS/",
+      type: "folder",
+      children: [
+        {
+          name: ".github/workflows/",
+          type: "folder",
+          children: [
+            {
+              name: "deploy-frontend.yml",
+              type: "file",
+              ext: "yaml",
+              comment: "Build dist/ + rsync to VPS",
+            },
+          ],
+        },
+        {
+          name: "dist/",
+          type: "folder",
+          comment: "Compiled static bundle (index.html + assets/)",
+        },
+        {
+          name: "/var/www/frontend/ (On VPS)",
+          type: "folder",
+          children: [
+            {
+              name: "current -> releases/a1b",
+              type: "folder",
+              comment: "Active symlink served by Nginx",
+            },
+            {
+              name: "releases/",
+              type: "folder",
+              comment: "Last 5 dist/ releases for instant rollback",
+            },
+          ],
+        },
+      ],
+    },
+    cursorPrompt: {
+      title: "Cursor Prompt — Frontend Auto-Deploy CI/CD",
+      subtitle:
+        "Paste into Cursor to generate GitHub Actions frontend build + VPS rsync deploy workflow and Nginx SPA config.",
+      prompt: `Set up a production Frontend Auto-Deploy CI/CD pipeline for my React (Vite) app:
+1. Create .github/workflows/deploy-frontend.yml that runs npm ci, npm run build with VITE_API_URL from secrets, and rsyncs dist/ to /var/www/frontend/releases/$GITHUB_SHA on my VPS, updating the current symlink.
+2. Provide an Nginx config with try_files $uri $uri/ /index.html, Cache-Control: no-cache on /index.html, and 1-year immutable cache on /assets/.`,
+    },
+  },
+  "cli-packages": {
+    id: "cli-packages",
+    path: "/cli-packages",
+    label: "CLI Packages",
+    kind: "CLI Starter",
+    title: "Official CLI Packages & Starter Commands",
+    badge: "CLI",
+    badgeClass:
+      "border-zinc-500/30 bg-zinc-500/10 text-zinc-700 dark:text-zinc-300",
+    accentGradient:
+      "from-zinc-500/10 via-slate-500/5 to-transparent dark:from-zinc-500/15",
+    accentDot: "bg-zinc-900 dark:bg-zinc-100",
+    whatIsIt:
+      "One-command production starter CLIs for scaffolding clean MVC React + shadcn/ui, Express + Prisma, and FastAPI + SQLAlchemy architectures.",
+    howItWorks: [],
+    strengths: [],
+    rawTree: "",
+    tree: { name: "cli/", type: "folder", children: [] },
+    cursorPrompt: { title: "", subtitle: "", prompt: "" },
+  },
 };
 
 export const STACK_LIST: ArchitectureSection[] = [
@@ -1317,4 +1620,7 @@ export const STACK_LIST: ArchitectureSection[] = [
   ARCHITECTURE_SECTIONS.laravel,
   ARCHITECTURE_SECTIONS.springboot,
   ARCHITECTURE_SECTIONS.flutter,
+  ARCHITECTURE_SECTIONS["frontend-deploy"],
+  ARCHITECTURE_SECTIONS["vps-cicd"],
+  ARCHITECTURE_SECTIONS["cli-packages"],
 ];

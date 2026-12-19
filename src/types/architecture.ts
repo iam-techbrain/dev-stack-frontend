@@ -5,9 +5,21 @@ export type StackId =
   | "fastapi"
   | "laravel"
   | "springboot"
-  | "flutter";
+  | "flutter"
+  | "vps-cicd"
+  | "frontend-deploy"
+  | "cli-packages";
 
-export type FileExt = "ts" | "js" | "py" | "php" | "java" | "dart" | "yaml";
+export type FileExt =
+  | "ts"
+  | "js"
+  | "py"
+  | "php"
+  | "java"
+  | "dart"
+  | "yaml"
+  | "sh"
+  | "conf";
 
 export interface TreeNode {
   name: string;
@@ -35,7 +47,13 @@ export interface CursorPromptConfig {
   prompt: string;
 }
 
-export type StackKind = "Library" | "Framework" | "UI Toolkit";
+export type StackKind =
+  | "Library"
+  | "Framework"
+  | "UI Toolkit"
+  | "Backend CI/CD"
+  | "Frontend CI/CD"
+  | "CLI Starter";
 
 export interface KnowledgeMilestone {
   year: string;

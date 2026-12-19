@@ -8,21 +8,16 @@ export function ThemeToggle() {
 
   return (
     <Button
-      variant="outline"
-      size="sm"
+      variant="ghost"
+      size="icon"
       aria-label="Toggle theme"
       onClick={toggleTheme}
+      className="size-8 rounded-full text-muted-foreground hover:text-foreground"
     >
       {theme === "dark" ? (
-        <>
-          <Sun className="size-3.5" />
-          Light
-        </>
+        <Sun className="size-4" />
       ) : (
-        <>
-          <Moon className="size-3.5" />
-          Dark
-        </>
+        <Moon className="size-4" />
       )}
     </Button>
   );
