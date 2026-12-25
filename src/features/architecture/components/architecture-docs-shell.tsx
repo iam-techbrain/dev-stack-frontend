@@ -5,6 +5,7 @@ import {
   ChevronRight,
   CloudUpload,
   Cpu,
+  FileText,
   Globe,
   Layers,
   Moon,
@@ -70,6 +71,10 @@ const SIDEBAR_SECTIONS: { label: string; ids: StackId[] }[] = [
     label: "DevOps & CLI",
     ids: ["frontend-deploy", "vps-cicd", "cli-packages"],
   },
+  {
+    label: "Resources",
+    ids: ["system-design-pdf"],
+  },
 ];
 
 const STACK_ICONS: Record<StackId, typeof Atom> = {
@@ -83,6 +88,7 @@ const STACK_ICONS: Record<StackId, typeof Atom> = {
   "vps-cicd": Rocket,
   "frontend-deploy": CloudUpload,
   "cli-packages": Terminal,
+  "system-design-pdf": FileText,
 };
 
 function AppSidebar() {

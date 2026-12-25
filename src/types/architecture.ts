@@ -8,7 +8,8 @@ export type StackId =
   | "flutter"
   | "vps-cicd"
   | "frontend-deploy"
-  | "cli-packages";
+  | "cli-packages"
+  | "system-design-pdf";
 
 export type FileExt =
   | "ts"
@@ -53,7 +54,8 @@ export type StackKind =
   | "UI Toolkit"
   | "Backend CI/CD"
   | "Frontend CI/CD"
-  | "CLI Starter";
+  | "CLI Starter"
+  | "PDF Guide";
 
 export interface KnowledgeMilestone {
   year: string;

@@ -12,6 +12,7 @@ import { LaravelPage } from "@/pages/laravel-page";
 import { NextPage } from "@/pages/next-page";
 import { ReactPage } from "@/pages/react-page";
 import { SpringBootPage } from "@/pages/springboot-page";
+import { SystemDesignPdfPage } from "@/pages/system-design-pdf-page";
 import { VpsCicdPage } from "@/pages/vps-cicd-page";
 
 export default function App() {
@@ -32,6 +33,10 @@ export default function App() {
               <Route path="/frontend-deploy" element={<FrontendDeployPage />} />
               <Route path="/backend-deploy" element={<VpsCicdPage />} />
               <Route path="/cli-packages" element={<CliPackagesPage />} />
+              <Route
+                path="/system-design-pdf"
+                element={<SystemDesignPdfPage />}
+              />
               <Route
                 path="/vps-cicd"
                 element={<Navigate to="/backend-deploy" replace />}

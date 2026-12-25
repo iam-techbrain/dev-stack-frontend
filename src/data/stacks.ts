@@ -1610,6 +1610,27 @@ Use Material 3, default clean light theme with dark mode toggle, null-safe Dart,
     tree: { name: "cli/", type: "folder", children: [] },
     cursorPrompt: { title: "", subtitle: "", prompt: "" },
   },
+
+  "system-design-pdf": {
+    id: "system-design-pdf",
+    path: "/system-design-pdf",
+    label: "System Design PDF",
+    kind: "PDF Guide",
+    title: "The Code Brains — System Design & Production Architecture",
+    badge: "Resources",
+    badgeClass:
+      "border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-400",
+    accentGradient:
+      "from-blue-500/10 via-sky-500/5 to-transparent dark:from-blue-500/15",
+    accentDot: "bg-blue-500",
+    whatIsIt:
+      "Complete System Design Structure and Production Architecture PDF by The Code Brains — view directly inside the app or download for offline reference.",
+    howItWorks: [],
+    strengths: [],
+    rawTree: "",
+    tree: { name: "docs/", type: "folder", children: [] },
+    cursorPrompt: { title: "", subtitle: "", prompt: "" },
+  },
 };
 
 export const STACK_LIST: ArchitectureSection[] = [
@@ -1623,4 +1644,5 @@ export const STACK_LIST: ArchitectureSection[] = [
   ARCHITECTURE_SECTIONS["frontend-deploy"],
   ARCHITECTURE_SECTIONS["vps-cicd"],
   ARCHITECTURE_SECTIONS["cli-packages"],
+  ARCHITECTURE_SECTIONS["system-design-pdf"],
 ];
